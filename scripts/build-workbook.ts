@@ -19,7 +19,7 @@ import path from 'node:path';
 import { PERSONALITY_LIST } from '../src/quiz/personalities.js';
 import { QUESTIONS } from '../src/quiz/questions.js';
 import { INTENTION_OPTIONS, REFLECTION_OPTIONS } from '../src/quiz/feedback.js';
-import { buildRecord, type CleanSubmission } from '../api/submit.js';
+import { buildRecord, type CleanSubmission } from '../src/quiz/record.js';
 
 const OUT = path.resolve(import.meta.dirname, '..', 'excel');
 const MAX = Number(process.env.WORKBOOK_MAX_ROWS ?? 5000); // rows covered by dashboard formulas (quiz + feedback sheets)

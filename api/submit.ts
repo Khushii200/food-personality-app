@@ -21,10 +21,12 @@
  *   ALLOWED_ORIGIN          optional; e.g. https://mess-personality.vercel.app
  */
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { PERSONALITIES, PERSONALITY_IDS } from '../src/quiz/personalities.js';
 import { QUESTIONS } from '../src/quiz/questions.js';
-import { calculateResult, describePoints, findOption, type AnswerMap } from '../src/quiz/scoring.js';
-import { INTENTION_OPTIONS, PLAN_MAX_LENGTH, REFLECTION_OPTIONS } from '../src/quiz/feedback.js';
+import { findOption, type AnswerMap } from '../src/quiz/scoring.js';
+import { INTENTION_OPTIONS, REFLECTION_OPTIONS } from '../src/quiz/feedback.js';
+import { buildRecord, cleanPlan, type CleanSubmission } from '../src/quiz/record.js';
+
+export { buildRecord, cleanPlan, type CleanSubmission };
 
 type Req = IncomingMessage & { body?: unknown };
 type Mode = 'live' | 'test' | 'mock';
@@ -74,36 +76,7 @@ async function readBody(req: Req): Promise<unknown> {
   }
 }
 
-/** Strip control characters and anything that looks like contact details. */
-export function cleanPlan(text: string): string {
-  return text
-    .replace(/[\u0000-\u001F\u007F]+/g, ' ')
-    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[removed]') // emails
-    .replace(/\+?\d(?:[\s-]?\d){7,}/g, '[removed]') // phone-number-like digit runs
-    .replace(/https?:\/\/\S+/gi, '[link removed]')
-    .replace(/\s{2,}/g, ' ')
-    .trim()
-    .slice(0, PLAN_MAX_LENGTH);
-}
-
-function istNow() {
-  const now = new Date();
-  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', ...o }).format(now);
-  return {
-    date: fmt({ year: 'numeric', month: '2-digit', day: '2-digit' }), // 2026-12-12
-    time: fmt({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }), // 16:05:22
-  };
-}
-
 /* ------------------------------------------------------------- validation */
-
-export interface CleanSubmission {
-  responseId: string;
-  phase: 'quiz' | 'feedback';
-  answers: AnswerMap;
-  feedback: { reflection: string; intention: string; plan: string } | null;
-  durationSec: number | null;
-}
 
 export function validate(input: unknown): CleanSubmission {
   const bad = (msg: string): never => {
@@ -143,56 +116,6 @@ export function validate(input: unknown): CleanSubmission {
   const durationSec = typeof d === 'number' && Number.isFinite(d) && d >= 0 && d < 24 * 3600 ? Math.round(d) : null;
 
   return { responseId: (b.responseId as string).toLowerCase(), phase: b.phase as 'quiz' | 'feedback', answers, feedback, durationSec };
-}
-
-/* ------------------------------------------------- Excel-ready flow record */
-
-const NAMES = Object.fromEntries(PERSONALITY_IDS.map((id) => [id, PERSONALITIES[id].name])) as Record<
-  (typeof PERSONALITY_IDS)[number],
-  string
->;
-
-export function buildRecord(s: CleanSubmission, mode: Mode) {
-  const { date, time } = istNow();
-  const result = calculateResult(s.answers);
-  const personalityResult = NAMES[result.personality];
-  return {
-    // which workbook/dataset this belongs to. Flows should refuse a mismatch.
-    dataset: mode === 'live' ? 'LIVE' : 'TEST',
-    phase: s.phase,
-    responseId: s.responseId,
-    submissionDate: date,
-    submissionTime: time,
-    quizCompleted: 'Yes',
-    personalityResult,
-    optimistScore: result.scores.optimist,
-    foodCollectorScore: result.scores.foodCollector,
-    copycatScore: result.scores.copycat,
-    overestimatorScore: result.scores.overestimator,
-    experimentalistScore: result.scores.experimentalist,
-    feedbackSubmitted: s.phase === 'feedback' ? 'Yes' : 'No',
-    quizDurationSec: s.durationSec,
-    answers: QUESTIONS.map((q, i) => {
-      const opt = findOption(q, s.answers[q.id])!;
-      return {
-        responseId: s.responseId,
-        questionNumber: i + 1,
-        questionText: q.text,
-        selectedAnswer: opt.label,
-        scoreMapping: describePoints(opt, NAMES),
-      };
-    }),
-    feedback: s.feedback
-      ? {
-          responseId: s.responseId,
-          reflection: s.feedback.reflection,
-          intention: s.feedback.intention,
-          plan: s.feedback.plan,
-          feedbackDate: `${date} ${time}`,
-          personalityResult,
-        }
-      : null,
-  };
 }
 
 /* ------------------------------------------------------------- delivery */

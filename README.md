@@ -149,10 +149,10 @@ another meal (e.g. a second QR poster asking "Did you try your challenge?").
 
 - Every push to `main` runs `.github/workflows/deploy-pages.yml`: tests → build → deploy to Pages.
 - One-time setting: repo **Settings → Pages → Source: GitHub Actions**.
-- GitHub Pages hosts static files only, so `api/submit.ts` **does not run there**. The quiz works fully, but
-  submissions show "Response collection isn't switched on yet" until a collection endpoint is configured.
-  Set a repository variable `SUBMIT_URL` (Settings → Secrets and variables → Actions → Variables) to an
-  endpoint that accepts the submission JSON, then re-run the workflow.
+- GitHub Pages hosts static files only, so `api/submit.ts` does not run there. Responses go straight
+  from the browser to a free **Google Sheet** through `google-apps-script/Code.gs`.
+  Setup: **[docs/GOOGLE_SHEETS_SETUP.md](docs/GOOGLE_SHEETS_SETUP.md)**. Until the repository variable
+  `SUBMIT_URL` is set, submissions honestly show "Response collection isn't switched on yet".
 
 ### Option: Vercel (needed for the secure /api/submit → Excel route)
 

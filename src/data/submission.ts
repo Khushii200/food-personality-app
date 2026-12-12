@@ -24,6 +24,7 @@
  */
 
 import type { AnswerMap } from '../quiz/scoring';
+import { buildRecord, cleanPlan } from '../quiz/record';
 import type { Intention, Reflection } from '../quiz/feedback';
 
 export interface FeedbackAnswers {
@@ -53,6 +54,12 @@ export type SubmitResult =
  */
 const ENDPOINT: string | null =
   import.meta.env.VITE_SUBMIT_URL !== undefined ? import.meta.env.VITE_SUBMIT_URL || null : '/api/submit';
+/**
+ * A Google Apps Script web app (free Google Sheets collection, used on GitHub
+ * Pages). There is no server of ours in between, so the browser builds the
+ * finished sheet rows itself; the script re-validates and de-duplicates them.
+ */
+const DIRECT_TO_SHEET = !!ENDPOINT && /^https:\/\/script\.google(usercontent)?\.com\//.test(ENDPOINT);
 const OUTBOX_KEY = 'messPersonality.outbox.v1';
 const SENT_KEY = 'messPersonality.sent.v1';
 const TIMEOUT_MS = 35000; // the Excel flow can take 10–25 s when busy
@@ -125,6 +132,20 @@ function enqueue(p: SubmissionPayload) {
 
 /* ---------- network ---------- */
 
+function toSheetRecord(p: SubmissionPayload) {
+  const answers: AnswerMap = Object.fromEntries(p.answers.map((a) => [a.questionId, a.optionId]));
+  return buildRecord(
+    {
+      responseId: p.responseId,
+      phase: p.phase,
+      answers,
+      feedback: p.feedback ? { ...p.feedback, plan: cleanPlan(p.feedback.plan) } : null,
+      durationSec: p.durationSec ?? null,
+    },
+    'live', // the Apps Script decides LIVE vs TEST from its own settings
+  );
+}
+
 async function postOnce(payload: SubmissionPayload): Promise<SubmitResult> {
   if (!ENDPOINT) {
     return { ok: false, reason: 'not_configured', message: 'Response collection is not switched on for this site yet.' };
@@ -134,10 +155,11 @@ async function postOnce(payload: SubmissionPayload): Promise<SubmitResult> {
   try {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      // text/plain keeps this a "simple" request: Apps Script can't answer CORS preflights
+      headers: { 'Content-Type': DIRECT_TO_SHEET ? 'text/plain;charset=utf-8' : 'application/json' },
+      body: JSON.stringify(DIRECT_TO_SHEET ? toSheetRecord(payload) : payload),
       signal: ctrl.signal,
-      keepalive: true,
+      keepalive: !DIRECT_TO_SHEET,
     });
     let body: { ok?: boolean; mode?: 'live' | 'test' | 'mock'; duplicate?: boolean; error?: string; message?: string } = {};
     try {
@@ -147,6 +169,12 @@ async function postOnce(payload: SubmissionPayload): Promise<SubmitResult> {
     }
     if (res.ok && body.ok === true && body.mode) {
       return { ok: true, mode: body.mode, duplicate: body.duplicate };
+    }
+    if (DIRECT_TO_SHEET && body.ok === false) {
+      // Apps Script always answers HTTP 200; the verdict is in the body
+      return body.error === 'invalid'
+        ? { ok: false, reason: 'rejected', message: body.message ?? 'The response was not accepted.' }
+        : { ok: false, reason: 'server', message: body.message ?? 'The sheet could not save the response.' };
     }
     if (res.status === 503 && body.error === 'not_configured') {
       return { ok: false, reason: 'not_configured', message: body.message ?? 'Response collection is not switched on yet.' };

@@ -147,8 +147,8 @@ another meal (e.g. a second QR poster asking "Did you try your challenge?").
 
 **Live site:** https://khushii200.github.io/food-personality-app/ · **QR tool:** https://khushii200.github.io/food-personality-app/qr
 
-- Every push to `main` runs `.github/workflows/deploy-pages.yml`: tests → build → publish to the `gh-pages` branch.
-- One-time setting: repo **Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**.
+- Every push to `main` runs `.github/workflows/deploy-pages.yml`: tests → build → deploy to Pages.
+- One-time setting: repo **Settings → Pages → Source: GitHub Actions**.
 - GitHub Pages hosts static files only, so `api/submit.ts` **does not run there**. The quiz works fully, but
   submissions show "Response collection isn't switched on yet" until a collection endpoint is configured.
   Set a repository variable `SUBMIT_URL` (Settings → Secrets and variables → Actions → Variables) to an

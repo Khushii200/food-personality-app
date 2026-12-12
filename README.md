@@ -141,7 +141,20 @@ another meal (e.g. a second QR poster asking "Did you try your challenge?").
 
 ---
 
-## Deploying (Vercel)
+## Deploying
+
+### Current setup: GitHub Pages
+
+**Live site:** https://khushii200.github.io/food-personality-app/ · **QR tool:** https://khushii200.github.io/food-personality-app/qr
+
+- Every push to `main` runs `.github/workflows/deploy-pages.yml`: tests → build → publish to the `gh-pages` branch.
+- One-time setting: repo **Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**.
+- GitHub Pages hosts static files only, so `api/submit.ts` **does not run there**. The quiz works fully, but
+  submissions show "Response collection isn't switched on yet" until a collection endpoint is configured.
+  Set a repository variable `SUBMIT_URL` (Settings → Secrets and variables → Actions → Variables) to an
+  endpoint that accepts the submission JSON, then re-run the workflow.
+
+### Option: Vercel (needed for the secure /api/submit → Excel route)
 
 1. Push this folder to a GitHub repository (the `.gitignore` already excludes `.env` and dev data).
 2. On **vercel.com** → *Add New Project* → import the repo. The framework (Vite) and `vercel.json` are detected

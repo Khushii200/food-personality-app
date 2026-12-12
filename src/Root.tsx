@@ -6,7 +6,9 @@ const QRCodeGenerator = lazy(() => import('./components/QRCodeGenerator'));
 const MascotGallery = lazy(() => import('./components/MascotGallery'));
 
 export function Root() {
-  const path = window.location.pathname.replace(/\/+$/, '');
+  // works both at the domain root and under a sub-path (GitHub Pages: /food-personality-app/)
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const path = window.location.pathname.replace(base, '').replace(/\/+$/, '');
   if (path === '/qr') {
     return (
       <Suspense fallback={null}>

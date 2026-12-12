@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [react(), devApi(env)],
+    // GitHub Pages serves the site from /<repo-name>/; set by the deploy workflow.
+    base: env.VITE_BASE ?? '/',
     build: { target: 'es2020', sourcemap: false },
   };
 });

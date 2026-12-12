@@ -46,7 +46,13 @@ export type SubmitResult =
   | { ok: true; mode: 'live' | 'test' | 'mock'; duplicate?: boolean }
   | { ok: false; reason: 'network' | 'not_configured' | 'rejected' | 'server'; message: string };
 
-const ENDPOINT = '/api/submit';
+/**
+ * Where submissions go. Default: our own /api/submit (Vercel / `npm run dev`).
+ * On static hosting with no server (GitHub Pages) the build sets
+ * VITE_SUBMIT_URL="" (none) and the app honestly reports "not switched on".
+ */
+const ENDPOINT: string | null =
+  import.meta.env.VITE_SUBMIT_URL !== undefined ? import.meta.env.VITE_SUBMIT_URL || null : '/api/submit';
 const OUTBOX_KEY = 'messPersonality.outbox.v1';
 const SENT_KEY = 'messPersonality.sent.v1';
 const TIMEOUT_MS = 35000; // the Excel flow can take 10–25 s when busy
@@ -120,6 +126,9 @@ function enqueue(p: SubmissionPayload) {
 /* ---------- network ---------- */
 
 async function postOnce(payload: SubmissionPayload): Promise<SubmitResult> {
+  if (!ENDPOINT) {
+    return { ok: false, reason: 'not_configured', message: 'Response collection is not switched on for this site yet.' };
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
@@ -174,7 +183,7 @@ export async function submitResponse(payload: SubmissionPayload): Promise<Submit
 export async function submitInBackground(payload: SubmissionPayload): Promise<SubmitResult | null> {
   if (alreadySent(payload)) return null;
   const result = await submitResponse(payload);
-  if (!result.ok && result.reason !== 'rejected') enqueue(payload);
+  if (!result.ok && result.reason !== 'rejected' && result.reason !== 'not_configured') enqueue(payload);
   return result;
 }
 
@@ -187,6 +196,6 @@ export async function flushOutbox(): Promise<void> {
       continue;
     }
     const r = await postOnce(p);
-    if (r.ok || r.reason === 'rejected') markSent(p);
+    if (r.ok || r.reason === 'rejected' || r.reason === 'not_configured') markSent(p);
   }
 }

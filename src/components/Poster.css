@@ -1,0 +1,240 @@
+/* A4 portrait poster. Everything is sized in mm so screen and print match. */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.poster-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  padding: 18px;
+  color: var(--brown-2);
+  font-size: 0.9rem;
+}
+
+.poster {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 40px;
+  padding: 15mm 13mm 11mm;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--brown);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 20px 60px -20px rgba(73, 53, 43, 0.35);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.poster__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(73, 53, 43, 0.08) 0.45mm, transparent 0.5mm);
+  background-size: 7mm 7mm;
+  pointer-events: none;
+}
+.poster > *:not(.poster__dots) {
+  position: relative;
+}
+
+.poster__eyebrow {
+  margin: 0;
+  display: inline-block;
+  padding: 2.2mm 6mm;
+  border: 0.6mm solid var(--brown);
+  border-radius: 99px;
+  background: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.poster__title {
+  margin: 6mm 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 46pt;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  max-width: 180mm;
+  isolation: isolate;
+}
+.poster__hl {
+  position: relative;
+  display: inline-block;
+  color: var(--coral-deep);
+}
+.poster__hl::after {
+  content: '';
+  position: absolute;
+  left: -1.5%;
+  right: -1.5%;
+  bottom: 0.04em;
+  height: 0.26em;
+  border-radius: 99px;
+  background: var(--yellow);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.poster__lede {
+  margin: 4mm 0 0;
+  font-size: 15pt;
+  color: var(--brown-2);
+  font-weight: 500;
+}
+
+.poster__crew {
+  list-style: none;
+  margin: 9mm 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1mm;
+  width: 100%;
+  align-items: end;
+}
+.poster__m {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1mm;
+}
+.poster__m .mascot {
+  width: 100%;
+}
+.poster__m:nth-child(even) {
+  transform: translateY(-3mm);
+}
+.poster__m span {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10pt;
+  padding: 0.8mm 3mm;
+  border-radius: 99px;
+  background: var(--paper);
+  border: 0.4mm solid var(--line);
+  white-space: nowrap;
+}
+
+.poster__stats {
+  list-style: none;
+  margin: 8mm 0 0;
+  padding: 0;
+  display: flex;
+  gap: 4mm;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.poster__stats li {
+  padding: 2mm 5mm;
+  border-radius: 99px;
+  background: var(--cream-2);
+  border: 0.4mm solid var(--line);
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--brown-2);
+}
+.poster__stats b {
+  font-family: var(--font-display);
+  font-size: 15pt;
+  color: var(--coral-deep);
+  margin-right: 0.8mm;
+}
+
+.poster__scan {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9mm;
+  padding: 8mm;
+  border: 0.8mm solid var(--brown);
+  border-radius: 9mm;
+  background: var(--paper);
+  box-shadow: 0 2mm 0 var(--brown);
+  text-align: left;
+}
+.poster__qr-wrap {
+  flex: none;
+  padding: 3.5mm;
+  border-radius: 4mm;
+  background: #fff;
+  outline: 0.5mm dashed var(--brown-3);
+  outline-offset: 1.5mm;
+}
+.poster__qr,
+.poster__qr svg {
+  display: block;
+  width: 78mm;
+  height: 78mm;
+}
+
+.poster__scan-copy {
+  min-width: 0;
+}
+.poster__scan-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32pt;
+  line-height: 1;
+  color: var(--coral-deep);
+}
+.poster__facts {
+  list-style: none;
+  margin: 5mm 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2.4mm;
+  font-size: 13pt;
+  font-weight: 600;
+}
+.poster__facts span {
+  display: inline-block;
+  width: 7mm;
+}
+.poster__url {
+  margin: 5mm 0 0;
+  font-size: 9.5pt;
+  color: var(--brown-2);
+  word-break: break-all;
+}
+
+.poster__foot {
+  margin-top: 7mm;
+  font-size: 10.5pt;
+  color: var(--brown-2);
+}
+.poster__foot strong {
+  color: var(--brown);
+}
+
+.poster-error {
+  max-width: 520px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    margin: 0;
+  }
+  .poster-toolbar {
+    display: none;
+  }
+  .poster {
+    margin: 0;
+    box-shadow: none;
+  }
+}

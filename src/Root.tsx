@@ -4,6 +4,7 @@ import { App } from './App';
 // Tools that students never need are split out so the quiz loads fast.
 const QRCodeGenerator = lazy(() => import('./components/QRCodeGenerator'));
 const MascotGallery = lazy(() => import('./components/MascotGallery'));
+const Poster = lazy(() => import('./components/Poster'));
 
 export function Root() {
   // works both at the domain root and under a sub-path (GitHub Pages: /food-personality-app/)
@@ -13,6 +14,13 @@ export function Root() {
     return (
       <Suspense fallback={null}>
         <QRCodeGenerator />
+      </Suspense>
+    );
+  }
+  if (path === '/poster') {
+    return (
+      <Suspense fallback={null}>
+        <Poster />
       </Suspense>
     );
   }

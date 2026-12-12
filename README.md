@@ -147,6 +147,8 @@ another meal (e.g. a second QR poster asking "Did you try your challenge?").
 
 **Live site:** https://khushii200.github.io/food-personality-app/ · **QR tool:** https://khushii200.github.io/food-personality-app/qr
 
+**A4 poster:** print-ready PDF at [`poster/Mess-Personality-Poster-A4.pdf`](poster/Mess-Personality-Poster-A4.pdf), or open https://khushii200.github.io/food-personality-app/poster and print (A4, margins None, background graphics on).
+
 - Every push to `main` runs `.github/workflows/deploy-pages.yml`: tests → build → deploy to Pages.
 - One-time setting: repo **Settings → Pages → Source: GitHub Actions**.
 - GitHub Pages hosts static files only, so `api/submit.ts` does not run there. Responses go straight

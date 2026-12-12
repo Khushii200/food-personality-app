@@ -1,0 +1,32 @@
+{
+  "name": "mess-personality-quiz",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Which Mess Personality Are You? A behaviour-design quiz nudging FLAME University students towards right-sized portions.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "workbook": "node --import ./scripts/ts-resolve.mjs scripts/build-workbook.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "exceljs": "^4.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,13 @@
+.thanks { align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.thanks__mascot { width: min(64vw, 260px); }
+.thanks__title { font-size: clamp(1.7rem, 7.4vw, 2.4rem); font-weight: 700; max-width: 18ch; outline: none; }
+.thanks__sub { color: var(--brown-2); font-size: 1.05rem; }
+.thanks__reminder {
+  margin-top: 6px; width: 100%;
+  background: var(--accent); border: 2.5px solid var(--brown); border-radius: var(--radius-lg);
+  box-shadow: 0 5px 0 var(--brown); padding: 16px;
+}
+.thanks__reminder .eyebrow { color: var(--brown); }
+.thanks__mantra { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; margin-top: 4px; }
+.thanks__actions { width: 100%; display: grid; gap: 12px; margin-top: 12px; }
+.thanks__copied { min-height: 1.3em; font-size: 0.9rem; }

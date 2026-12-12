@@ -1,0 +1,8 @@
+.gallery h1 { font-size: 2rem; margin-bottom: 6px; }
+.gallery > p { margin-bottom: 20px; color: var(--brown-2); }
+.gallery__row { background: var(--accent-soft); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; }
+.gallery__row h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.gallery__poses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.gallery figure { margin: 0; text-align: center; }
+.gallery figcaption { font-size: 0.8rem; font-weight: 600; color: var(--brown-2); }
+@media (max-width: 600px) { .gallery__poses { grid-template-columns: repeat(3, 1fr); } }

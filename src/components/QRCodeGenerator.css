@@ -1,0 +1,22 @@
+.qr { gap: 14px; }
+.qr__head { display: flex; align-items: center; gap: 12px; }
+.qr__mascot { width: 92px; flex: none; }
+.qr h1 { font-size: 2rem; }
+.qr__card { display: grid; gap: 12px; }
+.qr__label { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+.qr__input {
+  width: 100%; min-height: 52px; padding: 12px 14px;
+  border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--cream); font-size: 1rem;
+}
+.qr__input:focus { outline: 3px solid var(--brown); outline-offset: 1px; }
+.qr__status { font-size: 0.9rem; font-weight: 600; word-break: break-all; }
+.qr__status.is-ok { color: #2f6b38; }
+.qr__status.is-bad { color: #9b3a1c; }
+.qr__preview {
+  aspect-ratio: 1; width: min(100%, 320px); justify-self: center;
+  display: grid; place-items: center; text-align: center;
+  border: 2px dashed var(--line); border-radius: var(--radius); color: var(--brown-3); background: #fff;
+}
+.qr__preview > div, .qr__preview svg { width: 100%; height: 100%; display: block; }
+.qr__actions { display: grid; gap: 10px; }
+.qr__tips { margin: 4px 0 0; padding-left: 20px; color: var(--brown-2); font-size: 0.9rem; display: grid; gap: 4px; }

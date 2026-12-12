@@ -1,0 +1,143 @@
+.mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mascot .m-figure,
+.mascot .m-arm,
+.mascot .m-float,
+.mascot .m-twinkle,
+.mascot .m-confetti > *,
+.mascot .m-drip,
+.mascot .m-steam,
+.mascot .m-twin {
+  transform-box: fill-box;
+}
+
+.mascot .m-figure {
+  transform-origin: 50% 100%;
+  animation-delay: var(--m-delay, 0s);
+}
+
+/* gentle idle float */
+.mascot--bob .m-figure {
+  animation: m-bob 3.2s ease-in-out infinite;
+  animation-delay: var(--m-delay, 0s);
+}
+
+/* result reveal: pop in with a little overshoot, then settle into a bob */
+.mascot--pop .m-figure {
+  animation:
+    m-pop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    m-bob 3.2s ease-in-out 0.9s infinite;
+  animation-delay: var(--m-delay, 0s), calc(var(--m-delay, 0s) + 0.9s);
+}
+
+.mascot--celebrate .m-figure {
+  animation: m-hop 1.3s ease-in-out infinite;
+}
+.mascot--celebrate .m-arm-l {
+  transform-box: view-box;
+  animation: m-wave-l 1.3s ease-in-out infinite;
+}
+.mascot--celebrate .m-arm-r {
+  transform-box: view-box;
+  animation: m-wave-r 1.3s ease-in-out infinite;
+}
+
+.mascot--wiggle .m-figure {
+  animation: m-wiggle 0.5s ease-in-out;
+}
+
+.mascot .m-float {
+  transform-origin: 50% 50%;
+  animation: m-float 2.6s ease-in-out infinite;
+}
+.mascot .m-twinkle {
+  transform-origin: 50% 50%;
+  animation: m-twinkle 1.8s ease-in-out infinite;
+}
+.mascot .m-confetti > * {
+  transform-origin: 50% 50%;
+  animation: m-confetti 1.6s ease-in-out infinite;
+}
+.mascot .m-drip {
+  animation: m-drip 2.4s ease-in infinite;
+}
+.mascot .m-drip-2 {
+  animation-delay: 0.8s;
+}
+.mascot .m-steam {
+  animation: m-steam 2.2s ease-in-out infinite;
+}
+
+/* the copycat's twin copies the main character, just a beat later */
+.mascot--bob .m-twin,
+.mascot--pop .m-twin {
+  transform-origin: 50% 100%;
+  animation: m-twin 3.2s ease-in-out 0.35s infinite;
+}
+
+@keyframes m-bob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-5px) scale(0.99, 1.01); }
+}
+@keyframes m-pop {
+  0% { transform: scale(0.2) translateY(30px); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes m-hop {
+  0%, 100% { transform: translateY(0) scale(1.03, 0.97); }
+  30% { transform: translateY(-14px) scale(0.97, 1.03); }
+  55% { transform: translateY(0) scale(1.04, 0.96); }
+  70% { transform: translateY(-4px) scale(1, 1); }
+}
+@keyframes m-wave-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-12deg); }
+}
+@keyframes m-wave-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes m-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg) scale(1.03); }
+  75% { transform: rotate(4deg) scale(1.03); }
+}
+@keyframes m-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+@keyframes m-twinkle {
+  0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.1) rotate(20deg); opacity: 1; }
+}
+@keyframes m-confetti {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(25deg); }
+}
+@keyframes m-drip {
+  0% { transform: translateY(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes m-steam {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes m-twin {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot *,
+  .mascot .m-figure {
+    animation: none !important;
+  }
+}

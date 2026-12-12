@@ -1,0 +1,74 @@
+.landing {
+  position: relative;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+.landing > * { position: relative; z-index: 1; }
+
+/* the crew: five mascots in a little huddle */
+.landing__crew {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 1.55 / 1;
+}
+.landing__m { position: absolute; }
+.landing__m--1 { width: 34%; left: 0; top: 28%; }
+.landing__m--2 { width: 32%; left: 16%; top: 0; z-index: 1; }
+.landing__m--3 { width: 40%; left: 30%; top: 30%; z-index: 3; }
+.landing__m--4 { width: 32%; right: 14%; top: 0; z-index: 1; }
+.landing__m--5 { width: 32%; right: 0; top: 30%; z-index: 2; }
+
+.landing__copy { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.landing__title {
+  font-size: clamp(2.3rem, 10vw, 3.6rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  max-width: 13ch;
+}
+.landing__hl {
+  display: inline-block;
+  color: var(--coral-deep);
+  position: relative;
+}
+.landing__hl::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0.02em;
+  height: 0.28em;
+  background: var(--yellow);
+  border-radius: 999px;
+  z-index: -1;
+  opacity: 0.8;
+}
+.landing__lede { font-size: 1.08rem; color: var(--brown-2); max-width: 34ch; }
+.landing__cta { max-width: 360px; margin-top: 6px; font-size: 1.2rem; }
+.landing__facts {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.landing__foot {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--brown-3);
+}
+
+@media (min-width: 900px) {
+  .landing { max-width: 1040px; flex-direction: row; align-items: center; gap: 40px; }
+  .landing__crew { flex: 1.1; max-width: 560px; }
+  .landing__copy { flex: 1; text-align: left; align-items: flex-start; }
+  .landing__facts { justify-content: flex-start; }
+  .landing__foot { position: absolute; bottom: 16px; left: 0; right: 0; }
+}

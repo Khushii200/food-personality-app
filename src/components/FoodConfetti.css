@@ -1,0 +1,20 @@
+.food-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.food-confetti__item {
+  position: absolute;
+  opacity: 0.75;
+  transform: rotate(var(--r, 0deg));
+  animation: fc-float 6s ease-in-out infinite;
+}
+@keyframes fc-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 10deg)); }
+}
+@media (max-width: 420px) {
+  .food-confetti__item { opacity: 0.55; }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "dataset": { "type": "string" },
+    "phase": { "type": "string" },
+    "responseId": { "type": "string" },
+    "submissionDate": { "type": "string" },
+    "submissionTime": { "type": "string" },
+    "quizCompleted": { "type": "string" },
+    "personalityResult": { "type": "string" },
+    "optimistScore": { "type": "integer" },
+    "foodCollectorScore": { "type": "integer" },
+    "copycatScore": { "type": "integer" },
+    "overestimatorScore": { "type": "integer" },
+    "experimentalistScore": { "type": "integer" },
+    "feedbackSubmitted": { "type": "string" },
+    "quizDurationSec": { "type": ["integer", "null"] },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "responseId": { "type": "string" },
+          "questionNumber": { "type": "integer" },
+          "questionText": { "type": "string" },
+          "selectedAnswer": { "type": "string" },
+          "scoreMapping": { "type": "string" }
+        },
+        "required": ["responseId", "questionNumber", "questionText", "selectedAnswer", "scoreMapping"]
+      }
+    },
+    "feedback": {
+      "type": ["object", "null"],
+      "properties": {
+        "responseId": { "type": "string" },
+        "reflection": { "type": "string" },
+        "intention": { "type": "string" },
+        "plan": { "type": "string" },
+        "feedbackDate": { "type": "string" },
+        "personalityResult": { "type": "string" }
+      }
+    }
+  },
+  "required": ["dataset", "phase", "responseId", "personalityResult", "answers"]
+}

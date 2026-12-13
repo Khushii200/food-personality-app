@@ -153,8 +153,8 @@ another meal (e.g. a second QR poster asking "Did you try your challenge?").
 - One-time setting: repo **Settings → Pages → Source: GitHub Actions**.
 - GitHub Pages hosts static files only, so `api/submit.ts` does not run there. Responses go straight
   from the browser to a free **Google Sheet** through `google-apps-script/Code.gs`.
-  Setup: **[docs/GOOGLE_SHEETS_SETUP.md](docs/GOOGLE_SHEETS_SETUP.md)**. Until the repository variable
-  `SUBMIT_URL` is set, submissions honestly show "Response collection isn't switched on yet".
+  Setup: **[docs/GOOGLE_SHEETS_SETUP.md](docs/GOOGLE_SHEETS_SETUP.md)**. The collector URL is set in
+  `.github/workflows/deploy-pages.yml`; a repository variable `SUBMIT_URL` overrides it.
 
 ### Option: Vercel (needed for the secure /api/submit → Excel route)
 

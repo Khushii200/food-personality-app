@@ -16,6 +16,17 @@
 /** 'LIVE' for the real research sheet. Use 'TEST' in a separate test copy. */
 var DATASET = 'LIVE';
 
+/**
+ * Leave empty when this script is attached to the sheet (Extensions → Apps Script).
+ * For a standalone script (script.google.com), paste the sheet's ID: the long
+ * code between /d/ and /edit in the sheet's address.
+ */
+var SPREADSHEET_ID = '';
+
+function book_() {
+  return SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 var QUIZ_SHEET = 'Quiz Responses';
 var ANSWER_SHEET = 'Individual Answers';
 var FEEDBACK_SHEET = 'Behavioural Feedback';
@@ -129,7 +140,7 @@ function validate_(r) {
 /* ───────────────────────────── storage ───────────────────────────── */
 
 function sheet_(name) {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  var sh = book_().getSheetByName(name);
   if (!sh) { var e = new Error('Sheet "' + name + '" missing. Run setup() first.'); e.code = 'server'; throw e; }
   return sh;
 }
@@ -169,7 +180,7 @@ function store_(c) {
 /* ────────────────────── one-time setup (run me) ───────────────────── */
 
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = book_();
   makeSheet_(ss, QUIZ_SHEET, QUIZ_HEADERS, [36, 100, 90, 90, 150, 70, 90, 70, 90, 100, 90, 90]);
   makeSheet_(ss, ANSWER_SHEET, ANSWER_HEADERS, [36, 80, 420, 420, 260]);
   makeSheet_(ss, FEEDBACK_SHEET, FEEDBACK_HEADERS, [36, 140, 140, 420, 160, 150]);
